@@ -120,8 +120,42 @@ class FacultyMemberController extends Controller
         // return ($data['profiles']);
         return view('frontend.faculty_member.all_chairman', $data);
     }
+    public function allTeachers()
+    {
+        $staffDesignations = $this->staffDesignations();
+        $data['profiles'] = Profile::whereNotIn('designation', $staffDesignations)
+            ->orWhereNull('designation')
+            ->get();
+        $data['page_title'] = 'Teachers';
+        $data['banner'] = $this->bannerService->bannerByRefId(1);
+        return view('frontend.faculty_member.all_profiles', $data);
+    }
+    public function allStaffs()
+    {
+        $data['profiles'] = Profile::whereIn('designation', $this->staffDesignations())->get();
+        $data['page_title'] = 'Staff';
+        $data['banner'] = $this->bannerService->bannerByRefId(1);
+        return view('frontend.faculty_member.all_profiles', $data);
+    }
+
+    private function staffDesignations()
+    {
+        return [
+            'Accountant',
+            'Office Assistant',
+            'Office Assistant / Computer Operator',
+            'Office Peon',
+            'Staff Peon',
+            'Principal’s Peon',
+            'Aya (Caretaker)',
+            'Sweeper',
+            'Lab Peon',
+        ];
+    }
+
     public function allOfficeHead()
     {
+        
         $data['offices'] = Office::with('profile')->whereHas('profile')->get();
         $data['banner'] = $this->bannerService->bannerByRefId(1);
         // return ($data['profiles']);

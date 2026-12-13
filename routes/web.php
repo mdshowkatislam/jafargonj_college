@@ -360,6 +360,8 @@ Route::get('faculty-member-head/details/{id}', 'Frontend\FacultyMember\FacultyMe
 Route::get('faculty-officer/details/{id}', 'Frontend\FacultyMember\FacultyMemberController@facultyOfficerDetails')->name('faculty.officer.details');
 Route::get('all-deans', 'Frontend\FacultyMember\FacultyMemberController@allDeans')->name('all_deans');
 Route::get('all-department-chairman', 'Frontend\FacultyMember\FacultyMemberController@allChairman')->name('all_chairman');
+Route::get('all-teachers', 'Frontend\FacultyMember\FacultyMemberController@allTeachers')->name('all_teachers');
+Route::get('all-staffs', 'Frontend\FacultyMember\FacultyMemberController@allStaffs')->name('all_staffs');
 Route::get('all-office-head', 'Frontend\FacultyMember\FacultyMemberController@allOfficeHead')->name('all_office_head');
 Route::get('all-hall-provosts', 'Frontend\FacultyMember\FacultyMemberController@allHallProvosts')->name('all_hall_provosts');
 
